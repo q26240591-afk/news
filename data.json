@@ -9,8 +9,8 @@
     "assistantName": "김대리",
     "greeting": "천대표님, 오늘도 땅끝에서 안녕하세요.",
     "intro": "일정·문서·단가를 한 화면에 모았어요. 김대리가 매일 아침 새로 채워 드립니다.",
-    "lastUpdated": "2026-12-11T21:52:00+09:00",
-    "lastUpdatedLabel": "2026-12-11 21:52 KST",
+    "lastUpdated": "2026-12-11T21:58:00+09:00",
+    "lastUpdatedLabel": "2026-12-11 21:58 KST",
     "pin": {
       "hash": "b3ef4484",
       "salt": "myeongnang-kim-2026",
@@ -215,11 +215,11 @@
     {
       "name": "2027년도 명랑농원 공급가 및 판매가",
       "status": "완성",
-      "updated": "2026-12-10",
-      "kind": "한글 HWP",
+      "updated": "2026-12-11",
+      "kind": "한글 HWP · 워드 docx",
       "path": "documents/명랑농원-공급가표/2027년도_명랑농원_공급가_및_판매가.hwp",
       "preview": "documents/명랑농원-공급가표/2027년도_명랑농원_공급가_및_판매가_preview.pdf",
-      "desc": "4쪽 · 가공·키위·채소 26행 + 고구마 별지 30행, PDF 미리보기 포함"
+      "desc": "2026-12-11 docx 최신본 반영(단가 화면 기준) · 가공·키위·채소 27행 + 고구마 별지 30행"
     },
     {
       "name": "모두의 상생 사업계획서 (명랑농원 주관)",
@@ -317,7 +317,7 @@
     ]
   },
   "automation": {
-    "lastUpdatedLabel": "2026-12-11 21:52 KST",
+    "lastUpdatedLabel": "2026-12-11 21:58 KST",
     "nextRunLabel": "2026-12-12 05:10 KST · 아침 브리핑 직후",
     "cadence": "하루 1회(아침) 자동 + 필요할 때 수동",
     "sources": [
