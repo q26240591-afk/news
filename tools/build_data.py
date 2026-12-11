@@ -3,7 +3,9 @@
 """컨트롤 타워 data.json 빌더.
 
 원본(사실)만 읽어서 data.json을 만든다.
- - work/price-sheet/hwp_tables.json             : 2027년도 공급가·판매가표 (한글 표 추출본)
+ - work/price-sheet/2027_docx_rows.json         : 2027년도 공급가·판매가표 (대표님이 고친 docx 파서 결과)
+                                                 없으면 work/price-sheet/hwp_tables.json (한글 표 추출본)로 대신한다
+ - work/price-sheet/hwp_tables.json             : 고구마 별지 (docx에 없는 부분)
  - downloads/단가표_export.csv                  : 2026-04-24 고구마 단가표 (스마트스토어 export)
 사람이 손으로 넣는 값(일정·문서·진행 상황)은 아래 CONTENT에 모아 둔다.
 실행: python3 work/control-tower/tools/build_data.py
@@ -17,6 +19,7 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT = os.path.join(ROOT, "work", "control-tower", "data.json")
 HWP_TABLES = os.path.join(ROOT, "work", "price-sheet", "hwp_tables.json")
+DOCX_ROWS = os.path.join(ROOT, "work", "price-sheet", "2027_docx_rows.json")
 CSV_2026 = os.path.join(ROOT, "downloads", "단가표_export.csv")
 
 PIN_SALT = "myeongnang-kim-2026"
@@ -75,7 +78,48 @@ NOTE_2027 = {
 }
 
 
+def load_sweetpotato():
+    """고구마 별지는 docx에 없어서 한글 원본 표에서 그대로 가져온다."""
+    tables = json.load(open(HWP_TABLES, encoding="utf-8"))["tables"]
+    items = []
+    for t_idx, (title, cat) in enumerate([("해남 유기농 꿀밤고구마", "고구마"), ("해남 황토 호박고구마", "고구마")]):
+        table = tables[2 + 2 * t_idx]
+        rws = {}
+        for c in table["cells"]:
+            rws.setdefault(c["row"], {})[c["col"]] = c["text"]
+        for r in sorted(rws):
+            if r == 0:
+                continue
+            c = rws[r]
+            spec = (c.get(0) or "").strip()
+            supply = num(c.get(1))
+            sale = num(c.get(2))
+            memo = (c.get(3) or "").strip()
+            if supply is None or not spec:
+                continue
+            items.append({
+                "name": title,
+                "spec": spec,
+                "supply": supply,
+                "sale": sale,
+                "basis": "공급가표 별지",
+                "category": cat,
+                "note": memo,
+                "source": "2027년도 공급가표 · 고구마 별지",
+            })
+    return items
+
+
 def load_2027():
+    """본표는 대표님이 직접 고친 docx 파서 결과(tools/parse_2027_docx.py)를 먼저 쓴다."""
+    if os.path.exists(DOCX_ROWS):
+        rows = json.load(open(DOCX_ROWS, encoding="utf-8"))["rows"]
+        return [dict(r) for r in rows] + load_sweetpotato()
+    return load_2027_hwp()
+
+
+def load_2027_hwp():
+    """docx 파서 결과가 없을 때의 예비 경로: 한글 표 추출본에서 읽는다."""
     tables = json.load(open(HWP_TABLES, encoding="utf-8"))["tables"]
     rows = {}
     for c in tables[0]["cells"]:
@@ -109,33 +153,7 @@ def load_2027():
             "note": NOTE_2027.get("%s|%s" % (current, spec), ""),
             "source": "2027년도 공급가표 (2026-12-10)",
         })
-    # 고구마 별지
-    for t_idx, (title, cat) in enumerate([("해남 유기농 꿀밤고구마", "고구마"), ("해남 황토 호박고구마", "고구마")]):
-        table = tables[2 + 2 * t_idx]
-        rws = {}
-        for c in table["cells"]:
-            rws.setdefault(c["row"], {})[c["col"]] = c["text"]
-        for r in sorted(rws):
-            if r == 0:
-                continue
-            c = rws[r]
-            spec = (c.get(0) or "").strip()
-            supply = num(c.get(1))
-            sale = num(c.get(2))
-            memo = (c.get(3) or "").strip()
-            if supply is None or not spec:
-                continue
-            items.append({
-                "name": title,
-                "spec": spec,
-                "supply": supply,
-                "sale": sale,
-                "basis": "공급가표 별지",
-                "category": cat,
-                "note": memo,
-                "source": "2027년도 공급가표 · 고구마 별지",
-            })
-    return items
+    return items + load_sweetpotato()
 
 
 # ------------------------------------------------------- 2026 고구마 단가표
@@ -224,7 +242,7 @@ CONTENT = {
         {"name": "설 명절 꾸러미 (오디청·키위청 250ml)", "status": "샘플 대기", "tone": "wait", "progress": 35,
          "next": "경진기업 유리병 3종 샘플 도착 후 최종 선택", "when": "설 전"},
         {"name": "2027년 공급가·판매가표", "status": "확인 대기", "tone": "review", "progress": 90,
-         "next": "부가세 문구·사진 교체·고구마 6개 옵션 정리 확인", "when": "완료 임박"},
+         "next": "12/11 최신본 반영 완료 → 된장국 판매가 인상·김치속양념 사진·부가세 문구 확인", "when": "완료 임박"},
         {"name": "뽕잎메밀현미가래떡 시식 배치", "status": "진행 중", "tone": "active", "progress": 60,
          "next": "12/12 방앗간 맡기기 → 시식 평가", "when": "12/12"},
         {"name": "2027 K-디저트·떡 자격증", "status": "구상", "tone": "idea", "progress": 10,
@@ -275,14 +293,17 @@ CONTENT = {
     ],
     "pricePolicy": {
         "rules": [
-            {"label": "골드키위", "value": "공급 80% (판매가에서 20% 마진)"},
-            {"label": "가공·청·즙·그린키위", "value": "공급 85% (판매가에서 15%)"},
-            {"label": "양배추즙", "value": "해남미소 판매가 26,900원 기준"},
-            {"label": "뽕잎 된장국", "value": "스마트스토어 판매가 23,300원 기준"},
+            {"label": "공급가 기준", "value": "무료배송 기준 (냉동오디 등 택배 포함)"},
+            {"label": "골드참다래", "value": "공급 80% (판매가에서 20%)"},
+            {"label": "그 밖의 품목", "value": "공급 85% (판매가에서 15%)"},
+            {"label": "양배추즙", "value": "해남미소 26,900원 · 우리 판매가 19,800원"},
+            {"label": "뽕잎 된장국", "value": "판매가 23,300원 · 인상 검토 중"},
         ],
         "pending": [
             "부가세 별도·적용일 문구 확정",
-            "김치속양념·호박고구마 사진 교체",
+            "뽕잎 즉석 된장국 판매가 인상 검토 (지금 23,300원 · 공급 18,200원)",
+            "전라도식 김치속양념 사진 추가",
+            "삼오디즙 공급가가 '미지정 15%' 기준보다 높게 잡힘 (실속형 42,610원 · 선물세트 45,840원) — 의도한 인상인지 확인",
             "스마트스토어에 없는 고구마 6개 옵션(특상 3·10kg, 중 3·10kg, 한입 2·3kg) 처리",
         ],
     },

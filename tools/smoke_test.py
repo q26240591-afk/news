@@ -150,9 +150,10 @@ def main():
     print("홈 렌더 길이:", len(view))
     ok = True
     for needle in ["다가오는 일정", "김대리가 챙기는 일", "2027 공급가표 품목",
-                   "뽕잎떡 맡기기", "친환경연합회 2박3일 부산", "이번 주 일정", "13건"]:
+                   "뽕잎떡 맡기기", "친환경연합회 2박3일 부산", "이번 주 일정",
+                   "규격 %d개" % len(DATA["products2027"])]:
         hit = needle in view
-        ok = ok and (hit or needle == "13건")
+        ok = ok and hit
         print("   ", "OK " if hit else "없음", needle)
     print("  제목:", js("document.get('pageTitle').textContent"))
     print("  배지(일정):", js("document.get('badgeEvents').textContent"))
@@ -177,15 +178,20 @@ def main():
 
     js("window.location.hash='#price'; (function(){ var hs = __winH.hashchange || []; for (var i=0;i<hs.length;i++) hs[i](); })();")
     price = js("document.get('view').innerHTML")
-    for needle in ["39,610", "46,600", "20,160", "58,000", "2027년 공급가표", "확인 대기"]:
-        print("  단가:", "OK " if needle in price else "없음", needle)
-    print("  표 행 수:", price.count("<tr>") - 1)
+    for needle in ["42,610", "46,600", "20,160", "58,000", "200,000", "2027년 공급가표", "확인 대기"]:
+        hit = needle in price
+        ok = ok and hit
+        print("  단가:", "OK " if hit else "없음", needle)
+    rows27 = price.count("<tr>") - 1
+    print("  표 행 수:", rows27, "(data.json: %d)" % len(DATA["products2027"]))
+    ok = ok and rows27 == len(DATA["products2027"])
 
     print("\n탭·필터 동작:")
     js("window.__seg[1].handlers.click[0]();")     # 2026년 탭
     html26 = js("document.get('view').innerHTML")
     rows26 = html26.count("<tr>") - 1
     print("  2026 탭 행 수:", rows26, "| 2026년 고구마 단가표:", "2026년 고구마 단가표" in html26)
+    ok = ok and rows26 == len(DATA["products2026"])
     js("window.__seg[0].handlers.click[0]();")     # 2027년 탭
     js("window.__cats[3].handlers.click[0]();")    # 네 번째 분류
     filtered = js("document.get('view').innerHTML")

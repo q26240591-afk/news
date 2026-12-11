@@ -1,6 +1,6 @@
 # 명랑농원 김대리 | 천미해 컨트롤 타워
 
-(주)명랑농원 업무용 웹 대시보드 초안입니다. **아직 GitHub에 올리지 않았습니다.**
+(주)명랑농원 업무용 웹 대시보드입니다. GitHub Pages(`q26240591-afk/news`)에 올려 두었습니다.
 
 ## 들어 있는 파일
 
@@ -11,7 +11,8 @@
 | `app.js` | 화면 그리기 (data.json을 읽어서 채웁니다) |
 | `data.json` | **내용 전부** — 일정·프로젝트·문서·단가. 여기만 바꾸면 화면이 바뀝니다 |
 | `data.js` | `data.json`과 같은 내용의 예비 사본 (파일을 직접 열 때 대신 읽힘) |
-| `tools/build_data.py` | 단가표(한글 표)와 고구마 CSV에서 `data.json`을 다시 만듦 |
+| `tools/parse_2027_docx.py` | 대표님이 고친 공급가표 docx → `work/price-sheet/2027_docx_rows.json` |
+| `tools/build_data.py` | 단가표(docx 파서 결과 + 고구마 별지)와 고구마 CSV에서 `data.json`을 다시 만듦 |
 | `tools/sync_events.py` | (주)명랑농원 캘린더에서 업무 일정만 골라 `data.json` 일정을 갱신 |
 | `tools/smoke_test.py` | 브라우저 없이 5개 화면이 오류 없이 그려지는지 확인 (`pip install mini-racer` 필요) |
 | `robots.txt` | 검색엔진 수집 거부 |
@@ -21,7 +22,7 @@
 - **홈** — KPI 4개(이번 주 일정·다가오는 일정·진행 중 프로젝트·2027 공급가표 품목), 다가오는 일정, 김대리가 챙기는 일, 자동 업데이트 요약
 - **캘린더 일정** — (주)명랑농원 캘린더의 업무 일정만. 개인·건강·금전 일정은 넣지 않음
 - **드라이브·사업 문서** — 구글 드라이브 자료 4건 + 작업 폴더 산출물 8건
-- **상품 단가·마진** — 2027년 공급가표 56행(품목 16종), 2026년 고구마 단가표 30행. 검색·분류 필터
+- **상품 단가·마진** — 2027년 공급가표 57행(품목 17종), 2026년 고구마 단가표 30행. 검색·분류 필터
 - **자동 업데이트** — 마지막 갱신 시각, 연결 상태, 갱신 방식, PIN 바꾸기
 
 ## PIN
@@ -44,14 +45,17 @@ python3 work/control-tower/tools/build_data.py --pin 4821
 python3 work/control-tower/tools/sync_events.py --dry-run   # 먼저 확인
 python3 work/control-tower/tools/sync_events.py
 
-# 2) 단가표를 다시 뽑았을 때
-python3 work/control-tower/tools/build_data.py
+# 2) 단가표를 다시 뽑았을 때 (대표님이 고친 docx → data.json)
+python3 work/control-tower/tools/parse_2027_docx.py   # docx → 2027_docx_rows.json
+python3 work/control-tower/tools/build_data.py        # → data.json + data.js
 
 # 3) 화면이 제대로 그려지는지
 python3 work/control-tower/tools/smoke_test.py
 ```
 
 `sync_events.py`는 제목에 업무 키워드가 있는 일정만 넣고, `피부·병원·재판·소송·교회·결혼식·졸업` 같은 단어가 하나라도 있으면 무조건 뺍니다. 뺀 목록은 실행할 때 화면에 찍힙니다.
+
+2027년 본표는 **대표님이 직접 고친 docx**(`attachments/<날짜>/2027 명랑농원_공급가_판매가*.docx`)가 기준입니다. 고구마 별지는 그 docx에 없어서 한글 원본 표(`work/price-sheet/hwp_tables.json`)에서 그대로 가져옵니다.
 
 ## 로컬에서 보기
 
@@ -62,27 +66,14 @@ cd work/control-tower && python3 -m http.server 8000
 
 `index.html`을 더블클릭해도 열립니다(이때는 `data.js`를 대신 읽습니다).
 
-## GitHub Pages에 올릴 때 (아직 안 함)
+## GitHub Pages 배포
+
+- 주소: `https://q26240591-afk.github.io/news/`
+- 저장소: `q26240591-afk/news` (`main` 브랜치 루트)
+- 이 작업 폴더(`work/news-deploy/`)에서 고친 뒤 commit → push 하면 1~2분 뒤 화면에 반영됩니다.
 
 현재 연결된 GitHub 앱 권한은 `contents: write`, `issues: write`, `actions: write`,
-`pull_requests: write`, `checks: read`, `statuses: read` 입니다.
-**저장소 만들기(administration)와 Pages 켜기(pages) 권한이 없습니다.**
-
-그래서 순서는 이렇게 됩니다.
-
-1. 대표님이 github.com에서 **빈 공개 저장소**를 하나 만듭니다. 이름 예: `control-tower`
-   (또는 `q26240591-afk.github.io` — 이 이름이면 주소가 `https://q26240591-afk.github.io/`로 짧아집니다)
-2. 이 폴더에서 push (권한 있음)
-   ```bash
-   cd work/control-tower
-   git init -b main
-   git add index.html styles.css app.js data.json data.js robots.txt .nojekyll tools README.md
-   git commit -m "컨트롤 타워 초안"
-   git remote add origin https://github.com/q26240591-afk/control-tower.git
-   git push -u origin main
-   ```
-3. 저장소 **Settings → Pages → Source: Deploy from a branch → `main` / `(root)` → Save**
-4. 1~2분 뒤 `https://q26240591-afk.github.io/control-tower/` 로 열립니다.
+`pull_requests: write`, `checks: read`, `statuses: read` 입니다. 저장소가 이미 있으니 `contents: write` 만으로 push가 됩니다.
 
 ## 배포 전 체크
 
