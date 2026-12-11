@@ -1,4 +1,4 @@
-/* 자동 생성 파일입니다. 고치지 말고 tools/build_data.py 를 실행하세요. */
+/* 자동 생성 파일입니다. 고치지 말고 tools/sync_events.py 를 실행하세요. */
 window.CT_DATA = {
   "schemaVersion": "1.0",
   "meta": {
@@ -10,8 +10,8 @@ window.CT_DATA = {
     "assistantName": "김대리",
     "greeting": "천대표님, 오늘도 땅끝에서 안녕하세요.",
     "intro": "일정·문서·단가를 한 화면에 모았어요. 김대리가 매일 아침 새로 채워 드립니다.",
-    "lastUpdated": "2026-12-11T21:58:00+09:00",
-    "lastUpdatedLabel": "2026-12-11 21:58 KST",
+    "lastUpdated": "2026-12-12T05:27:37+09:00",
+    "lastUpdatedLabel": "2026-12-12 05:27 KST",
     "pin": {
       "hash": "b3ef4484",
       "salt": "myeongnang-kim-2026",
@@ -39,7 +39,7 @@ window.CT_DATA = {
       "start": "15:00",
       "end": "16:00",
       "title": "6차산업 3시 순천",
-      "category": "판로·사업",
+      "category": "출장",
       "note": "",
       "merged": 1
     },
@@ -50,8 +50,8 @@ window.CT_DATA = {
       "start": null,
       "end": null,
       "title": "뽕잎떡 맡기기",
-      "category": "가공·시식",
-      "note": "삶은 뽕잎 240g · 찰현미 770g · 메밀가루 330g · 멥쌀 2,110g → 3.2kg 두 되",
+      "category": "가공",
+      "note": "",
       "merged": 1
     },
     {
@@ -61,7 +61,7 @@ window.CT_DATA = {
       "start": "16:00",
       "end": "17:00",
       "title": "사회적경제기업 4시 울돌소리 호텔",
-      "category": "네트워킹",
+      "category": "마을공동체",
       "note": "",
       "merged": 1
     },
@@ -73,7 +73,7 @@ window.CT_DATA = {
       "end": null,
       "title": "친환경연합회 2박3일 부산",
       "category": "출장",
-      "note": "06:10 고당리에서 픽업 → 06:50 해남광장 모임. 캘린더에는 3건으로 나뉘어 있어 한 건으로 묶어 보여 드려요.",
+      "note": "",
       "merged": 3
     },
     {
@@ -106,7 +106,7 @@ window.CT_DATA = {
       "end": null,
       "title": "한살림 월례회",
       "category": "판로",
-      "note": "캘린더에 00:00으로 잡혀 있어 실제 시각은 확인이 필요해요.",
+      "note": "",
       "merged": 1
     },
     {
@@ -318,7 +318,7 @@ window.CT_DATA = {
     ]
   },
   "automation": {
-    "lastUpdatedLabel": "2026-12-11 21:58 KST",
+    "lastUpdatedLabel": "2026-12-12 05:27 KST",
     "nextRunLabel": "2026-12-12 05:10 KST · 아침 브리핑 직후",
     "cadence": "하루 1회(아침) 자동 + 필요할 때 수동",
     "sources": [
