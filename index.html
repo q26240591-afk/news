@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="(주)명랑농원 업무용 컨트롤 타워 — 일정·문서·단가를 한 화면에.">
+<meta name="theme-color" content="#4f7a5c">
+<title>명랑농원 김대리 | 천미해 컨트롤 타워</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f7a5c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+
+<script>
+/* 잠금 해제 상태/테마를 첫 페인트 전에 반영해 깜박임을 막습니다. */
+(function () {
+  try {
+    if (sessionStorage.getItem("ct-unlocked") === "1") {
+      document.documentElement.classList.add("is-unlocked");
+    }
+  } catch (e) {}
+  try {
+    var saved = localStorage.getItem("ct-theme");
+    var dark = saved ? saved === "dark"
+      : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  } catch (e) {}
+  window.__ctErrors = [];
+  window.addEventListener("error", function (ev) {
+    window.__ctErrors.push(String(ev.message || "error") + " @" + (ev.filename || "") + ":" + (ev.lineno || 0));
+  });
+})();
+</script>
+</head>
+<body>
+
+<!-- ================= 잠금 화면 ================= -->
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <div class="lock-brand"><span class="leaf">🌿</span><span id="lockBrand">명랑농원 김대리</span></div>
+    <h1 id="lockTitle">천미해 컨트롤 타워</h1>
+    <p class="lock-sub">4자리 번호를 눌러 주세요</p>
+
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="keypad" id="keypad">
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" class="ghost" tabindex="-1" aria-hidden="true"></button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" class="del" id="keyDel" aria-label="지우기">⌫</button>
+    </div>
+
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    <p class="lock-hint" id="lockHint">지금은 임시 4자리 번호로 열려 있어요. 설정에서 언제든 바꿀 수 있습니다.</p>
+  </div>
+</div>
+
+<!-- ================= 앱 ================= -->
+<div class="app" id="app">
+
+  <!-- 데스크톱 사이드바 -->
+  <aside class="side">
+    <button class="brand" type="button" data-route="home" aria-label="홈으로 이동">
+      <span class="brand-mark" aria-hidden="true">🌿</span>
+      <span class="brand-text">
+        <span class="brand-main" id="brandMain">명랑농원 김대리</span>
+        <span class="brand-sub" id="brandSub">천미해 컨트롤 타워</span>
+      </span>
+    </button>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <div class="nav-label">컨트롤 타워</div>
+      <button class="nav-item" type="button" data-route="home" aria-current="page">
+        <span class="ico" aria-hidden="true">🏠</span>홈
+      </button>
+      <button class="nav-item" type="button" data-route="calendar">
+        <span class="ico" aria-hidden="true">📅</span>캘린더 일정
+        <span class="badge" id="badgeEvents">0</span>
+      </button>
+      <button class="nav-item" type="button" data-route="docs">
+        <span class="ico" aria-hidden="true">📁</span>드라이브·사업 문서
+        <span class="badge" id="badgeDocs">0</span>
+      </button>
+      <button class="nav-item" type="button" data-route="price">
+        <span class="ico" aria-hidden="true">💰</span>상품 단가·마진
+      </button>
+      <button class="nav-item" type="button" data-route="system">
+        <span class="ico" aria-hidden="true">⚙️</span>자동 업데이트
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <strong id="sideUpdated">2026-12-11 20:55 KST</strong><br>
+      마지막 갱신 · 김대리가 채웁니다
+    </div>
+  </aside>
+
+  <!-- 모바일 상단 바 -->
+  <div class="topbar">
+    <div class="topbar-row">
+      <button class="brand" type="button" data-route="home" aria-label="홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span class="brand-text">
+          <span class="brand-main" id="brandMainM">명랑농원 김대리</span>
+          <span class="brand-sub" id="brandSubM">천미해 컨트롤 타워</span>
+        </span>
+      </button>
+      <button class="icon-btn" type="button" id="themeBtnM" aria-label="테마 바꾸기">🌙</button>
+    </div>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <button class="nav-item" type="button" data-route="home" aria-current="page"><span class="ico" aria-hidden="true">🏠</span>홈</button>
+      <button class="nav-item" type="button" data-route="calendar"><span class="ico" aria-hidden="true">📅</span>캘린더</button>
+      <button class="nav-item" type="button" data-route="docs"><span class="ico" aria-hidden="true">📁</span>문서</button>
+      <button class="nav-item" type="button" data-route="price"><span class="ico" aria-hidden="true">💰</span>단가·마진</button>
+      <button class="nav-item" type="button" data-route="system"><span class="ico" aria-hidden="true">⚙️</span>자동 업데이트</button>
+    </nav>
+  </div>
+
+  <!-- 본문 -->
+  <main class="main" id="main">
+    <div class="inner">
+      <header class="page-head">
+        <div>
+          <h1 id="pageTitle">홈</h1>
+          <p id="pageSub">오늘의 요약</p>
+        </div>
+        <div class="page-tools">
+          <span class="stamp"><span class="dot" aria-hidden="true"></span><span id="stampText">갱신 중…</span></span>
+          <button class="icon-btn" type="button" id="themeBtn" aria-label="테마 바꾸기">🌙</button>
+        </div>
+      </header>
+
+      <div id="view" aria-live="polite"></div>
+
+      <noscript>
+        <div class="note" style="margin-bottom:16px">
+          이 화면을 보려면 자바스크립트를 켜 주세요. 폰 기본 브라우저는 보통 켜져 있습니다.
+        </div>
+      </noscript>
+
+      <footer class="foot">
+        <span class="left">
+          <span>㈜명랑농원 · 천미해 컨트롤 타워</span>
+          <span class="chip plain" id="footStamp">2026-12-11 20:55 KST</span>
+        </span>
+        <span>김대리가 만든 화면 · 내용은 data.json에서 채워집니다</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
