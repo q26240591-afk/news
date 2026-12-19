@@ -10,8 +10,8 @@ window.CT_DATA = {
     "assistantName": "김대리",
     "greeting": "천대표님, 오늘도 땅끝에서 안녕하세요.",
     "intro": "일정·문서·단가를 한 화면에 모았어요. 김대리가 매일 아침 새로 채워 드립니다.",
-    "lastUpdated": "2026-12-19T05:26:55+09:00",
-    "lastUpdatedLabel": "2026-12-19 05:26 KST",
+    "lastUpdated": "2026-12-20T05:30:25+09:00",
+    "lastUpdatedLabel": "2026-12-20 05:30 KST",
     "pin": {
       "hash": "b3ef4484",
       "salt": "myeongnang-kim-2026",
@@ -21,17 +21,6 @@ window.CT_DATA = {
     "visibilityNote": "화면은 PIN으로 잠그지만, 무료 GitHub Pages 저장소는 소스가 공개됩니다. 그래서 개인 일정·건강 기록·금전 자료·계정 정보는 처음부터 담지 않았습니다."
   },
   "events": [
-    {
-      "date": "2026-12-16",
-      "endDate": "2026-12-16",
-      "allDay": false,
-      "start": null,
-      "end": null,
-      "title": "친환경연합회 2박3일 부산",
-      "category": "출장",
-      "note": "",
-      "merged": 1
-    },
     {
       "date": "2026-12-18",
       "endDate": "2026-12-19",
@@ -263,7 +252,7 @@ window.CT_DATA = {
     ]
   },
   "automation": {
-    "lastUpdatedLabel": "2026-12-19 05:26 KST",
+    "lastUpdatedLabel": "2026-12-20 05:30 KST",
     "nextRunLabel": "2026-12-12 05:10 KST · 아침 브리핑 직후",
     "cadence": "하루 1회(아침) 자동 + 필요할 때 수동",
     "sources": [
