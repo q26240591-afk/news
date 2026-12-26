@@ -1,5 +1,4 @@
-/* 자동 생성 파일입니다. 고치지 말고 tools/sync_events.py 를 실행하세요. */
-window.CT_DATA = {
+window.CONTROL_TOWER_DATA = {
   "schemaVersion": "1.0",
   "meta": {
     "siteTitle": "명랑농원 김대리 | 천미해 컨트롤 타워",
@@ -10,8 +9,8 @@ window.CT_DATA = {
     "assistantName": "김대리",
     "greeting": "천대표님, 오늘도 땅끝에서 안녕하세요.",
     "intro": "일정·문서·단가를 한 화면에 모았어요. 김대리가 매일 아침 새로 채워 드립니다.",
-    "lastUpdated": "2026-12-26T05:32:39+09:00",
-    "lastUpdatedLabel": "2026-12-26 05:32 KST",
+    "lastUpdated": "2026-12-27T05:35:51+09:00",
+    "lastUpdatedLabel": "2026-12-27 05:35 KST",
     "pin": {
       "hash": "b3ef4484",
       "salt": "myeongnang-kim-2026",
@@ -219,7 +218,7 @@ window.CT_DATA = {
     ]
   },
   "automation": {
-    "lastUpdatedLabel": "2026-12-26 05:32 KST",
+    "lastUpdatedLabel": "2026-12-27 05:35 KST",
     "nextRunLabel": "2026-12-12 05:10 KST · 아침 브리핑 직후",
     "cadence": "하루 1회(아침) 자동 + 필요할 때 수동",
     "sources": [
