@@ -1,4 +1,5 @@
-window.CONTROL_TOWER_DATA = {
+/* 자동 생성 파일입니다. 고치지 말고 tools/sync_events.py 를 실행하세요. */
+window.CT_DATA = {
   "schemaVersion": "1.0",
   "meta": {
     "siteTitle": "명랑농원 김대리 | 천미해 컨트롤 타워",
