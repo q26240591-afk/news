@@ -10,8 +10,8 @@ window.CT_DATA = {
     "assistantName": "김대리",
     "greeting": "천대표님, 오늘도 땅끝에서 안녕하세요.",
     "intro": "일정·문서·단가를 한 화면에 모았어요. 김대리가 매일 아침 새로 채워 드립니다.",
-    "lastUpdated": "2026-12-31T05:35:56+09:00",
-    "lastUpdatedLabel": "2026-12-31 05:35 KST",
+    "lastUpdated": "2027-01-01T05:30:58+09:00",
+    "lastUpdatedLabel": "2027-01-01 05:30 KST",
     "pin": {
       "hash": "b3ef4484",
       "salt": "myeongnang-kim-2026",
@@ -230,7 +230,7 @@ window.CT_DATA = {
     ]
   },
   "automation": {
-    "lastUpdatedLabel": "2026-12-31 05:35 KST",
+    "lastUpdatedLabel": "2027-01-01 05:30 KST",
     "nextRunLabel": "2026-12-12 05:10 KST · 아침 브리핑 직후",
     "cadence": "하루 1회(아침) 자동 + 필요할 때 수동",
     "sources": [
